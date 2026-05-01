@@ -1,30 +1,13 @@
 import { useState } from "react";
-import { fetchWeather } from "../../services/weatherApi";
 import WeatherCard from "../WeatherCard/WeatherCard";
 import "./SearchBar.css";
 
 function SearchBar() {
   const [city, setCity] = useState("");
-  const [weatherData, setWeatherData] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [searchCity, setSearchCity] = useState("");
 
-  const handleSearch = async () => {
-    if (!city) return;
-
-    try {
-      setLoading(true);
-
-      const data = await fetchWeather(city);
-
-      setWeatherData(data);
-      setError("");
-    } catch (err) {
-      setError(err.message);
-      setWeatherData(null);
-    } finally {
-      setLoading(false);
-    }
+  const handleSearch = () => {
+    setSearchCity(city);
   };
 
   return (
@@ -39,14 +22,14 @@ function SearchBar() {
           onChange={(e) => setCity(e.target.value)}
         />
 
-        <button onClick={handleSearch}>Search</button>
+        <button onClick={handleSearch}>
+          Search
+        </button>
       </div>
 
-      {loading && <p className="loading">Loading...</p>}
-
-      {error && <p className="error">{error}</p>}
-
-      {weatherData && <WeatherCard weatherData={weatherData} />}
+      {searchCity && (
+        <WeatherCard city={searchCity} />
+      )}
     </div>
   );
 }
