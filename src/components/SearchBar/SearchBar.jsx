@@ -28,7 +28,7 @@ function SearchBar() {
       </div>
 
       {searchCity && (
-        <WeatherCard city={searchCity} />
+        <WeatherCard city={searchCity} />  //Short-Circuit Evaluation
       )}
     </div>
   );
